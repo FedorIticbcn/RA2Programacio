@@ -16,4 +16,22 @@ public class Taula {
         } 
     }
 
+    public void showTaula(){
+        for (Filosof filosof : filosofs) {
+            System.out.println("Comensal: " + filosof.getName() + " esq:" + filosof.getForquilla1().getNumero() + " dret:" + filosof.getForquilla2().getNumero());
+        }
+    }
+
+    public static void main(String[] args) {
+        Taula taula = new Taula(4);
+        taula.showTaula();
+        taula.cridarATaula();
+    }
+
+    public void cridarATaula() {
+        for (Filosof filosof : filosofs) {
+            filosof.start();
+        }
+    }
+
 }
