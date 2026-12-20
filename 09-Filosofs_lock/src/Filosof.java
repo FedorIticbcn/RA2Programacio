@@ -2,29 +2,19 @@ package src;
 
 public class Filosof extends Thread{
 
-    String nom;
-    private Forquilla forquillaEsquerra;
-    private Forquilla forquillaDreta;
+    Forquilla forquillaEsquerra;
+    Forquilla forquillaDreta;
     private long iniciGana;
     private long fiGana;
-    private long gana;
+    private long Gana;
 
-    public Filosof(String nom, Forquilla forquillaEsquerra, Forquilla forquillaDreta) {
+    public Filosof(String nom) {
         super(nom);
-        this.forquillaEsquerra = forquillaEsquerra;
-        this.forquillaDreta = forquillaDreta;
-    }
-
-    public Forquilla getForquilla1() {
-        return forquillaEsquerra;
-    }
-
-    public Forquilla getForquilla2() {
-        return forquillaDreta;
     }
 
     private void agafarForquillaEsquerra() {
         forquillaEsquerra.agafar();
+        
     }
 
     private void agafarForquillaDreta() {
@@ -47,18 +37,18 @@ public class Filosof extends Thread{
     private void resetGana(){
         iniciGana = System.currentTimeMillis();
         fiGana = 0;
-        gana = 0;
+        Gana = 0;
     }
 
     private long calcularGana(){
         fiGana = System.currentTimeMillis();
-        gana = (fiGana - iniciGana) / 1000;
-        return gana;
+        Gana = (fiGana - iniciGana) / 1000;
+        return Gana;
     }
 
     private void pensar() throws InterruptedException {
         resetGana();
-        System.out.println("Filòsof: " + getName() + " pensant");
+        System.out.println(getName() + " pensant");
         Thread.sleep((long) (Math.random() * 1000) + 1000);
     }
 
