@@ -14,6 +14,7 @@ public class Filosof extends Thread{
 
     private void agafarForquillaEsquerra() {
         forquillaEsquerra.agafar();
+        
     }
 
     private void agafarForquillaDreta() {
